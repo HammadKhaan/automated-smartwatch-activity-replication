@@ -25,9 +25,9 @@
 | Name | Module |
 | -------------- | --------------- |
 | Ahsal | x |
-| mubashir | x |
-| deepthi | x |
-| hammad| x |
+| Mubashir | x |
+| Deepthi | x |
+| Hammad| x |
 
 
 
