@@ -34,6 +34,27 @@ The aim is to make wearable activity experiments more repeatable and to explore 
 
 This repository is being developed. As the implementation grows, this section will describe the code, sample data, hardware documentation, and experiment notes available here.
 
+- `webapp/` — Motion Plotter: browser app that streams Bangle.js tilt data to an Ultimaker 2+ in real time
+  - `index.html`, `styles.css` — user interface (light and dark theme, responsive)
+  - `js/watch.js` — Bluetooth LE connection to the watch (Nordic UART)
+  - `js/printer.js` — USB serial connection to the printer, G-code queue, emergency stop
+  - `js/bed-view.js` — canvas rendering of the printer bed, paths and cursor
+  - `js/gcode.js` — bed geometry, extrusion maths, path simplification, G-code file export
+  - `js/app.js` — wires the devices, recording state and controls together
+- `watch/motion-sender.js` — Bangle.js app that streams `x,y` tilt values over Bluetooth
+- `accel_logger.js` — Bangle.js app that logs raw accelerometer samples to `accel.csv` on the watch
+
+## Motion Plotter web app
+
+1. Upload `watch/motion-sender.js` to the Bangle.js with the [Espruino Web IDE](https://www.espruino.com/ide/).
+2. Open `webapp/index.html` in Chrome or Edge (Web Bluetooth and Web Serial are required for the devices).
+3. Click **Connect watch**, then press the watch button to start streaming.
+4. Optionally click **Connect printer** and pick the Ultimaker's USB serial port (250000 baud).
+5. Click **Record** and tilt your hand: left/right moves along X, forward/back along Y. Each recording is one continuous line. The printer homes on every Record, and heats first if "Heat nozzle and bed" is ticked.
+6. Click **Stop**, then **Export G-code** to save the drawing for printing from an SD card.
+
+Without a watch, you can draw on the bed with the mouse or a finger to try the app out.
+
 ## Getting started
 
 Setup and usage instructions will be added once the project's software stack, supported input format, and hardware configuration are finalized.
