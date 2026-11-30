@@ -1,75 +1,60 @@
 
+# The problems
+
+We have motion of hand as accelerometer data. However we cannot consider this as accel of a point in 3d space. Tilting and pitching of hand will dismiss that assumption. So accelerometer data is not enough
+
+
+We need to find a way to cancel out the rotations from the data. Some kind of transformation.
+
+> [!NOTE]
+> can we use Acceleration due to gravity as a way to negate this rotation effect.
+> There is also magnetometer with high sample rate.
 
 
 
+##  limitations
 
-# Used cura software to understand interfaces. 
+Sampling rate of accelerometer is 12.5 HZ . its immutable
+Sampling rate of magnetometer is mutable , and successfully got around 1500Hz (1666.666 samples per second)
+
+```js
+Bangle.setCompassPower(true);
+Bangle.compassWr(0x31, 0x00); //pre requisite step, setting it to zero
+Bangle.compassWr(0x31, 0x08); //setting to new sample rate
+Bangle.setOptions({powerSave: false});
+```
 
 
-
-
-
-
-| device   | UltraMaker 2+    |
-|--------------- | --------------- |
-| Gcode flavour   | RepRap/Marlin-derived G-code <not sure>   |
-| _    |    |
 
 
 
 
 ### Decision to be make
-- What programming language should we use   : 
+- What programming language should we use   : js(wearable) ,python for now (computation),
+
 - Distribution of tasks                   :  
+
+# initial stage
 
 | Name | Module |
 | -------------- | --------------- |
-| Ahsal | x |
-| mubashir | x |
-| deepthi | x |
-| hammad| x |
+| Ahsal | Gcode and printer communication |
+| mubashir | acceleration data tarnslation|
+| deepthi |  data collection and comparing|
+| hammad| acceleration data translation |
 
 
 
+## workflow plan
 
-
-
-
-
-
-
-
-## There could be a away to ssh to the printer , if its in the developer mode
-found out it doesn't sent have a developer mode 
-
-
-- [] Try Using python serial module to send Gcode 
-- [] 
-
-
-
-## What is Gcode <Geometric Code>
-
-It is a programming language . WTH ?
-It Mainly do 3 things.
-Tells the motors where to move, how fast to move, and what path to follow
-
-There are several types of Gcodes.In UltraMaker  2+ found something interesting in a forum
-[Gcode reference](https://community.ultimaker.com/topic/39260-ultimaker-2-connect-support-gcode-commands/)  a good discussion , should read 
-
-
-
-## previous project attempts from prof [source](https://github.com/jaloliddin99/Automated-Smartwatch-Activity-Recognition/blob/main/webapp/app.js#L263) 
-
+- [X] Get acceleration data from watch;
+- [X] reliable way to send gcode to printer;
+- [] A Way to evaluate the setup.
 
 
 
 ## Ideas for translation from Acc to Gcode hopefully
 - [] naive methods to try acc -> vel -> position , use feed rate as t
-
-
-
-
 
 
 
@@ -155,35 +140,16 @@ There are several types of Gcodes.In UltraMaker  2+ found something interesting 
 
 
 
-## Experimenting with bangle
 
-```js
-g.clear(1);
-var R = Bangle.appRect; // return a rectangle obj
+### Ways to obtaining data from bangle  
 
-var x = 0;
-var last;
+There are 3 ways to get data
 
-function getY(v) {
-  return (R.y+R.y2 + v*R.h/2)/2;
-}
-Bangle.on('accel', a => {
-  g.reset();
-  if (last) {
-    g.setColor("#f00").drawLine(x-1,getY(last.x),x,getY(a.x));
-    g.setColor("#0f0").drawLine(x-1,getY(last.y),x,getY(a.y));
-    g.setColor("#00f").drawLine(x-1,getY(last.z),x,getY(a.z));
-  }
-  last = a;x++;
-  if (x>=g.getWidth()) {
-    x = 1;
-    g.clearRect(R);
-    // console.log(a.x.toFixed(3)+","+a.y.toFixed(3)+","+a.z.toFixed(3));
-  }
-});
-```
+- `Bangle.on("accel",fun)` -- event
 
+- `Bangle.accelRd(reg,cnt)`  -- function that read directly from register, unprocessed data
 
+- `Bangle.getAccel()` -- method ,  processed data
 
 
 
