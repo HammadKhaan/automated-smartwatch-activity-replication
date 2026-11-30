@@ -7,8 +7,8 @@ We have motion of hand as accelerometer data. However we cannot consider this as
 We need to find a way to cancel out the rotations from the data. Some kind of transformation.
 
 > [!NOTE]
-> can we use Acceleration due to gravity as a way to negate this rotation effect.
-> There is also magnetometer with high sample rate.
+> -  can we use the Acceleration due to gravity as a way to negate this rotation effect ?
+> - There is also magnetometer with high sample rate available in bangle.js
 
 
 
