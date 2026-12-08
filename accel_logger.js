@@ -6,10 +6,12 @@ var sampleCount = 0;
 function onAccel(a) {
   if (!recording || !file) return;
   
-  buffer += getTime().toFixed(3) + "," + 
-            a.x.toFixed(3) + "," + 
-            a.y.toFixed(3) + "," + 
-            a.z.toFixed(3) + "\n";
+  buffer += getTime().toFixed(8) + "," + 
+            a.x.toFixed(6) + "," + 
+            a.y.toFixed(6) + "," + 
+            a.z.toFixed(6) + ","+
+            a.diff + ","+
+            a.mag+ "\n";
   sampleCount++;
 
   // Flush to flash every ~25 samples (~2 seconds at 12.5 Hz)
@@ -33,7 +35,7 @@ setWatch(function() {
     buffer = "";
     sampleCount = 0;
     file = require("Storage").open("accel.csv", "w");
-    file.write("Time,X,Y,Z\n");
+    file.write("Time,X,Y,Z,diff,mag\n");
     Bangle.on('accel', onAccel);
     drawStatus("Recording...\nSamples: 0");
   } else {
