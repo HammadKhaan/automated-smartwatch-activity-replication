@@ -1,13 +1,65 @@
 
-# The problems
-
-We have motion of hand as accelerometer data. However we cannot consider this as accel of a point in 3d space. Tilting and pitching of hand will dismiss that assumption. So accelerometer data is not enough
 
 
-We need to find a way to cancel out the rotations from the data. Some kind of transformation.
+
+
+
 
 > [!NOTE]
-> -  can we use the Acceleration due to gravity as a way to negate this rotation effect ?
+> # Figured out double integration for position approximation is not feasible. 
+
+
+
+- Distribution of tasks                   :  
+
+# initial stage
+
+| Name | Module |
+| -------------- | --------------- |
+| Ahsal | Gcode and printer communication |
+| mubashir | acceleration data tarnslation|
+| deepthi |  data collection and comparing|
+| hammad| acceleration data translation |
+
+
+# Framing the problem in a more simpler way
+
+- Consider 2 value `a` and `b` in real number line.
+- here if `a` if the accelerometer reading of one axis (x)
+- `b` can be the value that directly influence the next gcode or the value inside gcode itself
+
+
+
+##   This is a mapping problem
+>## If this plan fails , ill fork the firmware and customize is for the direct stepper control.
+    few ways to deal with this 
+
+- Pretty sure it wont be a linear relation. like $y = ax+c$
+
+- I should try polynomial first , then increase the degree 
+
+
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+> [!NOTE]
+> ## leaving these problem for post presentation period.
+> -  can we use the acceleration due to gravity in some clever way to negate rotation.
 > - There is also magnetometer with high sample rate available in bangle.js
 
 
@@ -28,21 +80,7 @@ Bangle.setOptions({powerSave: false});
 
 
 
-
-### Decision to be make
 - What programming language should we use   : js(wearable) ,python for now (computation),
-
-- Distribution of tasks                   :  
-
-# initial stage
-
-| Name | Module |
-| -------------- | --------------- |
-| Ahsal | Gcode and printer communication |
-| mubashir | acceleration data tarnslation|
-| deepthi |  data collection and comparing|
-| hammad| acceleration data translation |
-
 
 
 ## workflow plan
