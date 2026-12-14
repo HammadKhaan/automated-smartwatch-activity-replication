@@ -23,7 +23,8 @@
 
 
 # Framing the problem in a more simpler way
-
+  > [!NOTE]
+  > this way failed because we are mapping acceleration value to position and velocity and acceleration
 - Consider 2 value `a` and `b` in real number line.
 - here if `a` if the accelerometer reading of one axis (x)
 - `b` can be the value that directly influence the next gcode or the value inside gcode itself
@@ -31,7 +32,7 @@
 
 
 ##   This is a mapping problem
->## If this plan fails , ill fork the firmware and customize is for the direct stepper control.
+## If this plan fails , ill fork the firmware and customize is for the direct stepper control.
     few ways to deal with this 
 
 - Pretty sure it wont be a linear relation. like $y = ax+c$
@@ -45,7 +46,11 @@
     
 
 
-
+# Bangle Reset
+- Long-press BTN1 + BTN2 for about 6 seconds until the screen goes blank
+- Release BTN2 but keep pressing BTN1 while ‘====’ goes across the screen
+- Keep holding BTN1 while Bangle.js boots
+- Release it - you should have the Bangle.js logo, version, and MAC address
 
 
 
@@ -66,25 +71,11 @@
 
 ##  limitations
 
-Sampling rate of accelerometer is 12.5 HZ . its immutable
-Sampling rate of magnetometer is mutable , and successfully got around 1500Hz (1666.666 samples per second)
-
-```js
-Bangle.setCompassPower(true);
-Bangle.compassWr(0x31, 0x00); //pre requisite step, setting it to zero
-Bangle.compassWr(0x31, 0x08); //setting to new sample rate
-Bangle.setOptions({powerSave: false});
-```
-
-
-
-
-
-- What programming language should we use   : js(wearable) ,python for now (computation),
+- double integration from motion reconstruction is a lost cause.
+- Sampling rate problem solved by writing to register using I2C
 
 
 ## workflow plan
-
 - [X] Get acceleration data from watch;
 - [X] reliable way to send gcode to printer;
 - [] A Way to evaluate the setup.
