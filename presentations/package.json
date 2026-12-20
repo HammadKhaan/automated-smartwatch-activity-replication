@@ -1,0 +1,14 @@
+{
+  "name": "presentations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:midterm": "slidev midterm/slides.md --open",
+    "export:midterm": "slidev export midterm/slides.md --output midterm/midterm.pdf"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.5.1",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.66.1"
+  }
+}

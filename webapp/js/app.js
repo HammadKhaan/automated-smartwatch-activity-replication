@@ -232,8 +232,11 @@
     const a = document.createElement('a');
     a.href = url;
     a.download = filename;
+    document.body.append(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Revoking straight away can cancel the download in some browsers
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     appendLog('info', `Exported ${state.paths.length} path(s) to ${filename}`);
   }
