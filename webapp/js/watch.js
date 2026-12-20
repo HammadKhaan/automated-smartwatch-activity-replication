@@ -1,6 +1,7 @@
 // Bangle.js over Bluetooth LE (Nordic UART service).
 // The watch sends one "x,y" line per accelerometer sample, each in -100..100
-// (see watch/motion-sender.js).
+// (see watch/motion-sender.js, or watch/compass-sender.js for a watch with a
+// broken accelerometer).
 //
 // Events (all CustomEvent):
 //   status        detail: { state: 'off'|'busy'|'ok'|'error', text }
