@@ -21,7 +21,9 @@ Watch worn on the wrist, arm resting flat on a table.
 | `circles.csv` | circles | 12.9 s | X + Y together, ~0.7 Hz |
 | `lr_slow.csv` | slow left-right | 22.8 s | Y, very small (~0.1 g) |
 
-Plot of all recordings: `all_recordings.png`
+(lr = left-right, fb = forward-back)
+
+Plot of all recordings: `recordings_overview.png`
 
 ## Findings
 - Slow movements give very small acceleration signals (~0.1 g), close to the noise
@@ -51,9 +53,19 @@ I2C object.
   amplitude scale, speed change, timing jitter). Gravity is kept, only the
   motion is changed.
   Example: `python add_noise.py data/lr_fast.csv --n 5 --noise 0.01`
-  Output preview: `noisy_preview.png`
+  **Status:** done and tested on real data (see below).
+
+## Noise simulation result
+Ran `add_noise.py` on `lr_fast.csv` and made 5 variants (noise 0.01 g, up to ±15 %
+amplitude, up to ±10 % speed). Preview: `noisy_preview.png`
+- The movement shape and gravity are kept.
+- Timing and size vary like a real person repeating the same movement.
+- These variants can be used to test the printer with more realistic input.
+- The noisy CSV files are not uploaded; they can be recreated with the command above.
 
 ## Next steps
 - Record the same movement on the watch while the printer replays it, then run
   `compare.ipynb` on original vs. replay.
+- Build a simulator that generates movements from scratch (activity type, speed,
+  amplitude, duration plus human-like variation).
 - Re-record forward-back once the sensor works again.
