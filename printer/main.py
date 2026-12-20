@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import sys
-from utils import uniform_grid, band_gain, make_chunks, find_junction_load, fmt
+from utils import uniform_grid, band_gain, make_chunks, find_junction_load, fmt, plot_xy
 
 G_MM_S2 = 9806.65  # 1 g in mm/s²
 F_LOW = 0.2
@@ -105,6 +105,10 @@ pos["x"] -= pos["x"][0]
 pos["y"] = frequency_domain_compute(df["Y"], df["Time"], grid, fs, -2)
 pos["y"] -= pos["y"][0]
 
+# ploting the motion
+plot_xy(pos["x"], pos["y"])
+
+
 vel["x"] = frequency_domain_compute(df["X"], df["Time"], grid, fs, -1)
 vel["y"] = frequency_domain_compute(df["Y"], df["Time"], grid, fs, -1)
 
@@ -175,4 +179,9 @@ for kind, _delta, feed, dt, target, t_end in chunks:
             g.append(f"G4 P{ms}{note}")
             owed_ms -= ms
 g += ["M400 ; wait for the replay to finish", "; --- end ---"]
-print("\n".join(g) + "\n")
+# print("\n".join(g) + "\n")
+
+
+with open("output.gcode", "w") as f:
+    f.write("\n".join(g) + "\n")
+print("wrote gcode to output.gcode")

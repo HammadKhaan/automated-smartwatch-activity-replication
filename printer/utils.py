@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import numpy as np
 
 
@@ -55,3 +56,29 @@ def find_junction_load(chunks, jerk):
 
 def fmt(v):
     return f"{v:.3f}"
+
+
+def plot_xy(x, y, title="XY path", show_points=False, save_as=None):
+    """Plot y against x on a 2D plane with equal axis scaling."""
+    x = np.asarray(x)
+    y = np.asarray(y)
+
+    fig, ax = plt.subplots(figsize=(6, 6))
+    ax.plot(x, y, "-", linewidth=1)
+    if show_points:
+        ax.plot(x, y, ".", markersize=3)
+
+    ax.plot(x[0], y[0], "go", label="start")  # green = start
+    ax.plot(x[-1], y[-1], "ro", label="end")  # red = end
+
+    ax.set_xlabel("X (mm)")
+    ax.set_ylabel("Y (mm)")
+    ax.set_title(title)
+    # 1 mm in X looks like 1 mm in Y
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+
+    if save_as:
+        fig.savefig(save_as, dpi=150, bbox_inches="tight")
+    plt.show()
