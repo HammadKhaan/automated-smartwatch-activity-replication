@@ -115,7 +115,7 @@ background: white
 | -------- | ------------------------------------------- |
 | Ahsal    | G-code generation and printer and printer interactions              |
 | Hammad   | code generation and printer control frontend development      |
-| Deepthi  | Watch data collection and evaluation        |
+| Deepthi  | Watch data collection ( recordings at ~95 Hz), Goal 2 noise tool, evaluation tools|
 | Mubashir | |
 </div>
 
@@ -184,6 +184,12 @@ background: white
 
 <div>
 
+### Recorded data
+
+- Slow movements give only ~0.1 g, close to the sensor noise
+- Tilting the wrist moves gravity between the axes and hides the motion
+- Start/stop button adds spikes: trim 1 s at each end
+
 <!-- ### Hardware -->
 <!---->
 <!-- - Our Bangle.js 1's accelerometer stopped responding (the sensor chip gives no answer at all) -->
@@ -192,6 +198,32 @@ background: white
 </div>
 
 </div>
+
+
+---
+
+# Goal 2 · Simulating human variation
+
+<div class="grid grid-cols-2 gap-8 pt-2 items-center">
+
+<div class="text-sm">
+
+`add_noise.py`
+
+- Takes a real recording and creates variants with user-set **noise, drift, size, speed and timing jitter**
+- Gravity is kept, only the motion changes
+- Example: 5 variants of fast left-right, with 0.01 g noise, ±15 % size and ±10 % speed
+- Same shape, human-like differences: usable as realistic test input for the printer
+
+</div>
+
+<div>
+  <img src="/noisy_preview.png" class="mx-auto object-contain" style="max-height: 20rem" />
+  <div class="text-xs text-center opacity-70">Black: original · colours: 5 noisy variants</div>
+</div>
+
+</div>
+
 ---
 
 # Compute Pipeline
@@ -230,7 +262,8 @@ $$
 <v-clicks>
 
 - **Measure repeatability:** replay the same recording several times and compare the runs
-- **Goal 2:** simulate activities and add configurable noise to the generated data
+- **Goal 2:** noise tool already works on real recordings (`add_noise.py`); next: simulate activities from scratch
+- **First full loop:** replay a recording with the watch mounted and compare it with the original (`compare.ipynb`)
 - **Document** the data format, printer limits and setup for the final report
   <!-- - **First full loop:** record an activity → replay on the printer with the watch mounted → run `compare.py` -->
 
