@@ -41,9 +41,11 @@ This repository is being developed. As the implementation grows, this section wi
   - `js/bed-view.js` — canvas rendering of the printer bed, paths and cursor
   - `js/gcode.js` — bed geometry, extrusion maths, path simplification, G-code file export
   - `js/app.js` — wires the devices, recording state and controls together
-- `watch/motion-sender.js` — Bangle.js app that streams `x,y` tilt values over Bluetooth
-- `accel_logger.js` — Bangle.js app that logs raw accelerometer samples to `accel.csv` on the watch
-
+- `watch/motion-sender.js` — Bangle.js app that streams `x,y` values over Bluetooth
+- `accel_logger.js` — Bangle.js app that logs raw accelerometer samples to `accel.csv` on the watch with high sample rate
+- `printer` 
+  - `printer/main.c` - directory that turns `accel.csv` to gcode file
+  - `printer/utils.c` - module with utility functions
 ## Motion Plotter web app
 
 1. Upload `watch/motion-sender.js` to the Bangle.js with the [Espruino Web IDE](https://www.espruino.com/ide/).
