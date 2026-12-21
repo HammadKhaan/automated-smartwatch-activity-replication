@@ -114,7 +114,7 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 | Ahsal    | G-code generation and printer and printer interactions              |
 | Hammad   | code generation and printer control frontend development      |
 | Deepthi  | Watch data collection (~95 Hz), Goal 2 noise tool, evaluation tools |
-| Mubashir | |
+| Mubashir | Motion Plotter frontend with Hammad |
 
 </div>
 
