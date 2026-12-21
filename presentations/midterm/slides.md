@@ -47,9 +47,6 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 </div>
 
 ---
-theme: default
-background: white
----
 
 # From Watch Motion to 3D Printer
 
@@ -109,6 +106,7 @@ background: white
 ---
 
 # Team Contributions
+
 <div class="mt-10 space-y-6">
 
 | Name     | Contribution                                |
@@ -117,8 +115,8 @@ background: white
 | Hammad   | code generation and printer control frontend development      |
 | Deepthi  | Watch data collection and evaluation        |
 | Mubashir | |
-</div>
 
+</div>
 
 ---
 
@@ -140,14 +138,13 @@ background: white
 
 <div>
 
-### 2 · Replay
+### 2 · Compute replay
 
 `printer/main.py`
 
 - Band-pass 0.4–10 Hz removes gravity and drift
 - Integrates twice → position path in the In frequency domain.
-- One timed `G1` move per sample: the head keeps the recording's timing
-- Simulates the printer's planner to check timing
+- Keep track of time when generating gcode
 
 </div>
 
@@ -157,41 +154,38 @@ background: white
 
 **Motion Plotter** web app
 
-- Streams watch tilt to the printer live
+- visualize the watch movements through live
 - Bed preview, emergency stop, G-code export
-
-
 
 </div>
 
 </div>
 
 ---
+
 # Challenges so far
 
-<div class="grid grid-cols-2 gap-8 pt-2">
+<div class="grid grid-cols-2 gap-8 pt-2 ">
 
+  <div>
+
+### Getting appropriate data
+
+- By default the accelerometer sample rate is 12.5 Hz, by Nyquist theory 6.25 Hz will be the max detectable movement.
+- used bangljs i2c to imporve the sample rate to nearly 100Hz.
+
+</div>
 <div>
 
 ### Signal → motion
 
 - G-code describes **positions**, the watch measures **acceleration** — we have to integrate twice
-- Naive integration drifts within seconds → frequency-domain band-pass instead
+- Naive integration drifts within seconds ->  frequency-domain band-pass instead
 - Printer limits shrink the motion: speed, acceleration, jerk
-<!-- - Marlin silently drops moves of ≤ 5 steps (~0.06 mm) -->
 
 </div>
+  </div>
 
-<div>
-
-<!-- ### Hardware -->
-<!---->
-<!-- - Our Bangle.js 1's accelerometer stopped responding (the sensor chip gives no answer at all) -->
-<!-- - Workaround for the live demo: a compass-driven sender -->
-
-</div>
-
-</div>
 ---
 
 # Compute Pipeline
