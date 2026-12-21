@@ -4,21 +4,21 @@ import sys
 from utils import uniform_grid, band_gain, make_chunks, find_junction_load, fmt, plot_xy
 
 G_MM_S2 = 9806.65  # 1 g in mm/s²
-F_LOW = 0.2
-F_HIGH = 10.0
-MIN_MOVE = 10 / 100  # mm
-MAX_HOLD = 100 / 1000  #
-CENTER = 113
-MAX_FEED = 300.0
-ACCEL = 9000.0
-LEAD_IN = 3.0
-ANNOTATE = 0
-FS = 100
-JERK_MARGIN = 0.9
-JERK = 20
-SCALE = 1
-PLAN_FS = 50  # Hz
-MIN_SEGMENT = 1.0 / PLAN_FS  # seconds
+F_LOW = 0.2  # low bandpass freq cutoff
+F_HIGH = 10.0  # high bandpass freq cutoff
+MIN_MOVE = 10 / 100  # mm minimum recognized move
+MAX_HOLD = 100 / 1000  # maximum statiaonary time before generating dwell (G4)
+CENTER = 113  # Center Coordinate
+MAX_FEED = 300.0  # Max X/Y feedrate
+ACCEL = 9000.0  # Max acceleration
+LEAD_IN = 3.0  # delay before replay start
+ANNOTATE = 1  # flag for timestamp in gcode
+FS = 100  # Sampling frequency of data
+JERK_MARGIN = 0.9  # Maximum allowed jerk load for calculation
+JERK = 20  # Printer jerk limit
+SCALE = 1  # factor for scaling everything
+PLAN_FS = 50  # Motion planning sampling frequency
+MIN_SEGMENT = 1.0 / PLAN_FS  # minimum time intervel bewteen motion samples
 
 
 def frequency_domain_compute(acc, time, uniform_time, fs, order=0):

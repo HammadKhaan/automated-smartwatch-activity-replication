@@ -26,9 +26,14 @@ def _(
     import pandas as pd
     import numpy as np
 
-    from utils import uniform_grid, band_gain, make_chunks, find_junction_load, fmt, plot_xy
-
-
+    from utils import (
+        uniform_grid,
+        band_gain,
+        make_chunks,
+        find_junction_load,
+        fmt,
+        plot_xy,
+    )
 
     def frequency_domain_compute(acc, time, uniform_time, fs, order=0):
         """
@@ -74,7 +79,6 @@ def _(
         # inverse foruiert transforming the spectrum
         return np.fft.irfft(spectrum, nfft)[:n]
 
-
     def plan_events(t, p):
         events = []
         c_t, c_p = t[0], p[0]
@@ -98,8 +102,6 @@ def _(
             events.append(("dwell", t[-1], c_p.copy()))
         return events
 
-
-
     fs = FS
     df = pd.read_csv("../notes/ahsal/high_sample_rate_test.csv")
 
@@ -113,9 +115,6 @@ def _(
     pos["x"] -= pos["x"][0]
     pos["y"] = frequency_domain_compute(df["Y"], df["Time"], grid, fs, -2)
     pos["y"] -= pos["y"][0]
-
-
-
 
     vel["x"] = frequency_domain_compute(df["X"], df["Time"], grid, fs, -1)
     vel["y"] = frequency_domain_compute(df["Y"], df["Time"], grid, fs, -1)
@@ -146,7 +145,6 @@ def _(
         else:
             break
 
-
     # generating Gcode
 
     g = [
@@ -158,8 +156,11 @@ def _(
         "M220 S100 ; speed factor 100% (a changed factor would break the timing)",
         f"M203 X{MAX_FEED:.0f} Y{MAX_FEED:.0f} ; max feedrate mm/s",
         f"M201 X{ACCEL:.0f} Y{ACCEL:.0f} ; max acceleration mm/s2",
-        f"M204 S{ACCEL:.0f} ; acceleration for normal moves (T is filament-only on UM2)",
-        f"M205 X{JERK:.1f} B{int(MIN_SEGMENT * 500)} ; XY jerk mm/s, min segment time us",
+        f"M204 S{
+            ACCEL:.0f} ; acceleration for normal moves (T is filament-only on UM2)",
+        f"M205 X{JERK:.1f} B{
+            int(MIN_SEGMENT * 500)
+        } ; XY jerk mm/s, min segment time us",
     ]
 
     g.append("G28 X0 Y0 ; ")
@@ -172,7 +173,6 @@ def _(
         f"; --- replay starts at CSV Time {
             t[0]:.5f} s; t= is the CSV Time each move ends ---",
     ]
-
 
     owed_ms = 0.0  # rounding carry so dwells do not drift
     for kind, _delta, feed, dt, target, t_end in chunks:
@@ -189,7 +189,6 @@ def _(
     g += ["M400 ; wait for the replay to finish", "; --- end ---"]
     # print("\n".join(g) + "\n")
 
-
     with open("output.gcode", "w") as f:
         f.write("\n".join(g) + "\n")
     print("wrote gcode to output.gcode")
@@ -201,25 +200,39 @@ def _(
 def _():
     import marimo as mo
 
-    F_LOW_s       = mo.ui.slider(0.1, 5, step=0.1, value=0.4, label="F_LOW (Hz)")
-    F_HIGH_s      = mo.ui.slider(1, 49, step=1, value=10, label="F_HIGH (Hz)")
-    MIN_MOVE_s    = mo.ui.slider(0.01, 1, step=0.01, value=0.1, label="MIN_MOVE (mm)")
-    MAX_HOLD_s    = mo.ui.slider(10, 500, step=10, value=100, label="MAX_HOLD (ms)")
-    CENTER_s      = mo.ui.slider(0, 223, step=1, value=113, label="CENTER (mm)")
-    MAX_FEED_s    = mo.ui.slider(50, 500, step=10, value=300, label="MAX_FEED (mm/s)")
-    ACCEL_s       = mo.ui.slider(500, 20000, step=500, value=9000, label="ACCEL (mm/s²)")
-    LEAD_IN_s     = mo.ui.slider(0, 10, step=0.5, value=3, label="LEAD_IN (s)")
-    ANNOTATE_s    = mo.ui.switch(value=False, label="ANNOTATE")
-    FS_s          = mo.ui.slider(20, 200, step=10, value=100, label="FS (Hz)")
+    F_LOW_s = mo.ui.slider(0.1, 5, step=0.1, value=0.4, label="F_LOW (Hz)")
+    F_HIGH_s = mo.ui.slider(1, 49, step=1, value=10, label="F_HIGH (Hz)")
+    MIN_MOVE_s = mo.ui.slider(0.01, 1, step=0.01, value=0.1, label="MIN_MOVE (mm)")
+    MAX_HOLD_s = mo.ui.slider(10, 500, step=10, value=100, label="MAX_HOLD (ms)")
+    CENTER_s = mo.ui.slider(0, 223, step=1, value=113, label="CENTER (mm)")
+    MAX_FEED_s = mo.ui.slider(50, 500, step=10, value=300, label="MAX_FEED (mm/s)")
+    ACCEL_s = mo.ui.slider(500, 20000, step=500, value=9000, label="ACCEL (mm/s²)")
+    LEAD_IN_s = mo.ui.slider(0, 10, step=0.5, value=3, label="LEAD_IN (s)")
+    ANNOTATE_s = mo.ui.switch(value=False, label="ANNOTATE")
+    FS_s = mo.ui.slider(20, 200, step=10, value=100, label="FS (Hz)")
     JERK_MARGIN_s = mo.ui.slider(0.1, 1, step=0.05, value=0.9, label="JERK_MARGIN")
-    JERK_s        = mo.ui.slider(1, 50, step=1, value=20, label="JERK (mm/s)")
-    SCALE_s       = mo.ui.slider(0.01, 5, step=0.01, value=1, label="SCALE")
-    PLAN_FS_s     = mo.ui.slider(10, 200, step=10, value=50, label="PLAN_FS (Hz)")
+    JERK_s = mo.ui.slider(1, 50, step=1, value=20, label="JERK (mm/s)")
+    SCALE_s = mo.ui.slider(0.01, 5, step=0.01, value=1, label="SCALE")
+    PLAN_FS_s = mo.ui.slider(10, 200, step=10, value=50, label="PLAN_FS (Hz)")
 
-    mo.vstack([
-        F_LOW_s, F_HIGH_s, MIN_MOVE_s, MAX_HOLD_s, CENTER_s, MAX_FEED_s, ACCEL_s,
-        LEAD_IN_s, ANNOTATE_s, FS_s, JERK_MARGIN_s, JERK_s, SCALE_s, PLAN_FS_s,
-    ])
+    mo.vstack(
+        [
+            F_LOW_s,
+            F_HIGH_s,
+            MIN_MOVE_s,
+            MAX_HOLD_s,
+            CENTER_s,
+            MAX_FEED_s,
+            ACCEL_s,
+            LEAD_IN_s,
+            ANNOTATE_s,
+            FS_s,
+            JERK_MARGIN_s,
+            JERK_s,
+            SCALE_s,
+            PLAN_FS_s,
+        ]
+    )
     return (
         ACCEL_s,
         ANNOTATE_s,
@@ -262,21 +275,21 @@ def _(
 ):
     G_MM_S2 = 9806.65  # fixed, not a slider
 
-    F_LOW       = F_LOW_s.value
-    F_HIGH      = F_HIGH_s.value
-    MIN_MOVE    = MIN_MOVE_s.value        # mm
-    MAX_HOLD    = MAX_HOLD_s.value / 1000 # s
-    CENTER      = CENTER_s.value
-    MAX_FEED    = MAX_FEED_s.value
-    ACCEL       = ACCEL_s.value
-    LEAD_IN     = LEAD_IN_s.value
-    ANNOTATE    = ANNOTATE_s.value
-    FS          = FS_s.value
+    F_LOW = F_LOW_s.value
+    F_HIGH = F_HIGH_s.value
+    MIN_MOVE = MIN_MOVE_s.value  # mm
+    MAX_HOLD = MAX_HOLD_s.value / 1000  # s
+    CENTER = CENTER_s.value
+    MAX_FEED = MAX_FEED_s.value
+    ACCEL = ACCEL_s.value
+    LEAD_IN = LEAD_IN_s.value
+    ANNOTATE = ANNOTATE_s.value
+    FS = FS_s.value
     JERK_MARGIN = JERK_MARGIN_s.value
-    JERK        = JERK_s.value
-    SCALE       = SCALE_s.value
-    PLAN_FS     = PLAN_FS_s.value
-    MIN_SEGMENT = 1.0 / PLAN_FS           # s
+    JERK = JERK_s.value
+    SCALE = SCALE_s.value
+    PLAN_FS = PLAN_FS_s.value
+    MIN_SEGMENT = 1.0 / PLAN_FS  # s
     return (
         ACCEL,
         ANNOTATE,

@@ -35,10 +35,7 @@
 ## If this plan fails , ill fork the firmware and customize is for the direct stepper control.
     few ways to deal with this 
 
-- Pretty sure it wont be a linear relation. like $y = ax+c$
-
-- I should try polynomial first , then increase the degree 
-
+- Pretty sure it wont be a linear relation. like $y = ax+c$kk
 
 
     
@@ -56,22 +53,17 @@
 
 
 
-
-
-
-
-
-
 > [!NOTE]
 > ## leaving these problem for post presentation period.
-> -  can we use the acceleration due to gravity in some clever way to negate rotation.
-> - There is also magnetometer with high sample rate available in bangle.js
+> -  can we use the acceleration due to gravity in some clever way to negate rotation. - might not required because we only care about reconstruction. 
+> - There is also magnetometer with high sample rate available in bangle.js - might not need
 
 
 
-##  limitations
+##  limitations notes
 
-- double integration from motion reconstruction is a lost cause.
+- Double integration from motion reconstruction is a lost cause.
+- Double integration is not bad if its done in frequency domain.
 - Sampling rate problem solved by writing to register using I2C
 
 
@@ -83,8 +75,8 @@
 
 
 ## Ideas for translation from Acc to Gcode hopefully
-- [] naive methods to try acc -> vel -> position , use feed rate as t
-
+- [x] naive methods to try acc -> vel -> position , use feed rate as t
+- 
 
 
 

@@ -40,7 +40,7 @@ def make_chunks(events, start, t0):
 
 
 def find_junction_load(chunks, jerk):
-
+    # cheking velocity diffs (jerk) on the determined motions and returning the worst seen value
     worst = 0.0
     prev = None
     for i in chunks:
