@@ -1,0 +1,6 @@
+file,samples,duration_s,rate_Hz,gaps_over_2x,max_gap_ms,zeros_%,mean_|a|_g,main_axis,main_axis_std_g,main_axis_peak_g,dominant_Hz,status
+circles.csv,1199,12.9,92.9,30,30,0,1.01,Y,0.164,0.49,0.73,ok
+fb_slow.csv,1345,14.5,92.9,37,20,0,1.03,Y,0.226,0.84,1.68,ok
+lr_fast.csv,715,7.7,92.6,22,20,0,1.06,Y,0.341,0.88,1.22,ok
+lr_slow.csv,2132,22.8,93.6,56,30,0,1.0,Y,0.092,0.37,0.39,ok
+rest.csv,2041,21.5,95.1,33,30,0,1.01,Y,0.009,0.06,0.36,ok
