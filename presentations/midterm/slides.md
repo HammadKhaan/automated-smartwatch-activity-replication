@@ -113,7 +113,7 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 | -------- | ------------------------------------------- |
 | Ahsal    | G-code generation and printer and printer interactions              |
 | Hammad   | code generation and printer control frontend development      |
-| Deepthi  | Watch data collection and evaluation        |
+| Deepthi  | Watch data collection (~95 Hz), Goal 2 noise tool, evaluation tools |
 | Mubashir | |
 
 </div>
@@ -173,7 +173,10 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 
 - By default the accelerometer sample rate is 12.5 Hz, by Nyquist theory 6.25 Hz will be the max detectable movement.
 - used bangljs i2c to imporve the sample rate to nearly 100Hz.
-
+- Slow movements give only ~0.1 g, close to the sensor noise
+- Wrist tilt moves gravity between the axes and hides the motion
+- Start/stop button adds spikes: trim 1 s at each end
+  
 </div>
 <div>
 
@@ -218,12 +221,37 @@ P(\omega) = \frac{H(\omega)\,A(\omega)}{(j\omega)^2}
 $$
 ---
 
+# Goal 2 · Simulating human variation
+
+<div class="grid grid-cols-2 gap-8 pt-2 items-center">
+
+<div class="text-sm">
+
+`add_noise.py`
+
+- People never repeat a movement identically, but one recording captures only one version
+- Creates variants with adjustable **noise, drift, size, speed and timing jitter**
+- Example: 5 variants of fast left-right (0.01 g noise, ±15 % size, ±10 % speed)
+- Same shape, human-like differences: realistic test input for the printer
+
+</div>
+
+<div>
+  <img src="/noisy_preview.png" class="mx-auto object-contain" style="max-height: 20rem" />
+  <div class="text-xs text-center opacity-70">Black: original · colours: 5 noisy variants</div>
+</div>
+
+</div>
+
+---
+
 # Next steps
 
 <v-clicks>
 
 - **Measure repeatability:** replay the same recording several times and compare the runs
-- **Goal 2:** simulate activities and add configurable noise to the generated data
+- **Goal 2:** noise tool works on real recordings; next: simulate activities from scratch
+- **First full loop:** replay a recording with the watch mounted and compare it with the original
 - **Document** the data format, printer limits and setup for the final report
   <!-- - **First full loop:** record an activity → replay on the printer with the watch mounted → run `compare.py` -->
 
