@@ -165,7 +165,7 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 
 # Challenges so far
 
-<div class="grid grid-cols-2 gap-8 pt-2 ">
+<div class="grid grid-cols-2 gap-8 pt-2 text">
 
   <div>
 
@@ -181,7 +181,6 @@ Making wearable experiments repeatable with a 3D printer as a motion machine
 
 - G-code describes **positions**, the watch measures **acceleration** — we have to integrate twice
 - Naive integration drifts within seconds ->  frequency-domain band-pass instead
-- Printer limits shrink the motion: speed, acceleration, jerk
 
 </div>
   </div>
